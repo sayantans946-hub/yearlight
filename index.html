@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yearlight — Free New Year 2027 Gift Card Maker</title>
+  <meta name="description" content="Create, personalize, share, and download print-ready New Year 2027 gift cards for free. No sign-up, no watermarks — fine-art stationery, gift vouchers, and wax-sealed envelope links.">
+  <meta property="og:title" content="Yearlight — Free New Year 2027 Gift Card Studio">
+  <meta property="og:description" content="Design bespoke two-sided New Year gift cards with custom wishes, optional gift vouchers, and animated envelope links — 100% free in your browser.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F6F1E9">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231C1917'/%3E%3Cpath d='M16 5l2.1 8.9L27 16l-8.9 2.1L16 27l-2.1-8.9L5 16l8.9-2.1z' fill='%23D4AF6A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Minimal Editorial Header -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="brand" id="brand-link" aria-label="Yearlight Home">
+        <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L13.9 10.1L22 12L13.9 13.9L12 22L10.1 13.9L2 12L10.1 10.1L12 2Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-wordmark">Yearlight</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#studio" class="nav-link">Studio</a>
+        <a href="#templates" class="nav-link">Editions</a>
+        <a href="#how-it-works" class="nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost" id="header-envelope-btn">
+          Preview Envelope
+        </button>
+        <button type="button" class="btn btn-primary" id="header-download-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Download Free</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Compact Editorial Intro -->
+    <section class="intro-band">
+      <div class="intro-inner">
+        <h1 class="intro-title">Craft a New Year gift card worth keeping</h1>
+        <p class="intro-subtitle">
+          Personalize fine-art stationery, tuck in a gift voucher, and download or share a wax-sealed link — free forever, zero watermarks.
+        </p>
+      </div>
+    </section>
+
+    <!-- Primary Interactive Card Studio -->
+    <section class="studio-section" id="studio" aria-label="Gift Card Studio">
+      <div class="studio-grid">
+
+        <!-- Left: Live 3D Card Stage -->
+        <div class="stage-column">
+          <div class="stage-desk" id="stage-desk">
+            <div class="stage-toolbar">
+              <div class="face-switch" role="tablist" aria-label="Card side">
+                <button type="button" class="face-btn is-active" id="view-front-btn" role="tab" aria-selected="true">
+                  Front Cover
+                </button>
+                <button type="button" class="face-btn" id="view-inside-btn" role="tab" aria-selected="false">
+                  Inside &amp; Gift
+                </button>
+              </div>
+
+              <div class="stage-utilities">
+                <button type="button" class="util-btn" id="flip-card-btn" title="Flip card to inspect the other side">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 1l4 4-4 4"/>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                    <path d="M7 23l-4-4 4-4"/>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                  </svg>
+                  <span>Flip</span>
+                </button>
+                <button type="button" class="util-btn" id="surprise-btn" title="Try a curated random design and wish">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/>
+                  </svg>
+                  <span>Surprise Me</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3D Flip Viewport -->
+            <div class="card-viewport" id="card-viewport">
+              <div class="card-tilt-wrap" id="card-tilt-wrap">
+                <div class="card-flipper" id="card-flipper">
+                  <div class="card-face card-face-front" aria-label="Front cover live preview">
+                    <canvas id="canvas-front" width="1500" height="1000"></canvas>
+                    <canvas id="shimmer-layer" class="shimmer-layer" width="750" height="500" aria-hidden="true"></canvas>
+                    <div class="paper-sheen" aria-hidden="true"></div>
+                  </div>
+                  <div class="card-face card-face-inside" aria-label="Inside message and gift voucher live preview">
+                    <canvas id="canvas-inside" width="1500" height="1000"></canvas>
+                    <div class="paper-sheen" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-meta">
+              <div class="stage-spec" id="stage-spec">
+                <span>1500 × 1000 px</span>
+                <span class="meta-dot" aria-hidden="true">·</span>
+                <span>Landscape (3:2)</span>
+                <span class="meta-dot" aria-hidden="true">·</span>
+                <span>No watermark</span>
+              </div>
+              <div class="stage-meta-actions">
+                <button type="button" class="text-action" id="stage-save-indicator" aria-live="polite">Saved locally</button>
+                <span class="meta-dot" aria-hidden="true">·</span>
+                <button type="button" class="text-action" id="reset-card-btn">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Export Strip below Stage -->
+          <div class="stage-quick-bar">
+            <button type="button" class="quick-export-btn" id="quick-dl-front">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Front PNG
+            </button>
+            <button type="button" class="quick-export-btn" id="quick-dl-inside">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Inside PNG
+            </button>
+            <button type="button" class="quick-export-btn" id="quick-copy-link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+              Copy Share Link
+            </button>
+            <button type="button" class="quick-export-btn" id="quick-envelope-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              Open Envelope
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Customization Inspector Panel -->
+        <aside class="studio-panel" aria-label="Card customization controls">
+          <div class="panel-tabs" role="tablist" aria-label="Editor sections">
+            <button type="button" class="panel-tab is-active" data-tab="design" id="tab-design" role="tab" aria-selected="true" aria-controls="pane-design">Design</button>
+            <button type="button" class="panel-tab" data-tab="message" id="tab-message" role="tab" aria-selected="false" aria-controls="pane-message">Message</button>
+            <button type="button" class="panel-tab" data-tab="gift" id="tab-gift" role="tab" aria-selected="false" aria-controls="pane-gift">Gift</button>
+            <button type="button" class="panel-tab" data-tab="export" id="tab-export" role="tab" aria-selected="false" aria-controls="pane-export">Share</button>
+          </div>
+
+          <div class="panel-body">
+
+            <!-- TAB 1: DESIGN -->
+            <div class="tab-pane is-active" id="pane-design" role="tabpanel" aria-labelledby="tab-design">
+              <div class="control-group">
+                <div class="control-header">
+                  <label class="control-label">Edition</label>
+                  <div class="mini-filter" role="group" aria-label="Filter templates">
+                    <button type="button" class="filter-chip is-active" data-filter="all">All</button>
+                    <button type="button" class="filter-chip" data-filter="illustrated">Illustrated</button>
+                    <button type="button" class="filter-chip" data-filter="letterpress">Letterpress</button>
+                  </div>
+                </div>
+                <div class="template-picker" id="template-picker"></div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Card Format</label>
+                <div class="ratio-grid" id="ratio-grid">
+                  <button type="button" class="ratio-btn is-active" data-ratio="landscape">
+                    <span class="ratio-shape ratio-landscape" aria-hidden="true"></span>
+                    <span class="ratio-name">Classic</span>
+                    <span class="ratio-dim">3:2</span>
+                  </button>
+                  <button type="button" class="ratio-btn" data-ratio="square">
+                    <span class="ratio-shape ratio-square" aria-hidden="true"></span>
+                    <span class="ratio-name">Square</span>
+                    <span class="ratio-dim">1:1</span>
+                  </button>
+                  <button type="button" class="ratio-btn" data-ratio="portrait">
+                    <span class="ratio-shape ratio-portrait" aria-hidden="true"></span>
+                    <span class="ratio-name">Portrait</span>
+                    <span class="ratio-dim">4:5</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Typography Pairing</label>
+                <div class="font-grid" id="font-grid"></div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label class="control-label">Ink &amp; Foil Color</label>
+                  <label class="custom-color-label" title="Choose custom ink color">
+                    <span>Custom</span>
+                    <input type="color" id="ink-custom-input" value="#E3C68A" aria-label="Custom ink color">
+                  </label>
+                </div>
+                <div class="swatch-row" id="ink-swatches"></div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Border Frame</label>
+                <div class="segmented-row" id="frame-options">
+                  <button type="button" class="seg-btn" data-frame="none">None</button>
+                  <button type="button" class="seg-btn is-active" data-frame="hairline">Hairline</button>
+                  <button type="button" class="seg-btn" data-frame="double">Double</button>
+                  <button type="button" class="seg-btn" data-frame="deco">Deco</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="toggle-row">
+                  <div>
+                    <span class="toggle-title">Metallic Foil &amp; Stardust</span>
+                    <span class="toggle-desc">Adds soft sheen and gentle live shimmer</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-shimmer" checked>
+                    <span class="switch-track"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="control-group control-group-last">
+                <div class="control-header">
+                  <label class="control-label">Use Your Own Photo</label>
+                  <button type="button" class="text-action is-hidden" id="remove-photo-btn">Remove</button>
+                </div>
+                <label class="upload-zone" id="upload-zone" for="photo-upload-input">
+                  <input type="file" id="photo-upload-input" accept="image/*" hidden>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                  </svg>
+                  <span id="upload-label">Drop an image or click to browse (stays private)</span>
+                </label>
+                <div class="slider-row is-hidden" id="overlay-slider-row">
+                  <div class="slider-meta">
+                    <label for="overlay-opacity">Readability tint</label>
+                    <span id="overlay-opacity-val">42%</span>
+                  </div>
+                  <input type="range" id="overlay-opacity" min="0" max="80" value="42">
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: MESSAGE -->
+            <div class="tab-pane" id="pane-message" role="tabpanel" aria-labelledby="tab-message">
+              <div class="control-group">
+                <label class="control-label" for="input-eyebrow">Small Eyebrow Text</label>
+                <input type="text" id="input-eyebrow" class="text-input" maxlength="42" placeholder="Season's Greetings">
+              </div>
+
+              <div class="control-group">
+                <div class="two-col-fields">
+                  <div>
+                    <label class="control-label" for="input-headline">Headline</label>
+                    <input type="text" id="input-headline" class="text-input" maxlength="36" placeholder="Happy New Year">
+                  </div>
+                  <div class="year-col">
+                    <label class="control-label" for="input-year">Year</label>
+                    <input type="text" id="input-year" class="text-input" maxlength="8" placeholder="2027">
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="input-cover-sub">Front Subtitle</label>
+                <input type="text" id="input-cover-sub" class="text-input" maxlength="72" placeholder="Warm wishes for bright mornings ahead">
+              </div>
+
+              <div class="control-group">
+                <div class="two-col-fields">
+                  <div>
+                    <label class="control-label" for="input-to">To (Recipient)</label>
+                    <input type="text" id="input-to" class="text-input" maxlength="40" placeholder="Aarav &amp; Maya">
+                  </div>
+                  <div>
+                    <label class="control-label" for="input-from">From (Sender)</label>
+                    <input type="text" id="input-from" class="text-input" maxlength="40" placeholder="With love, Riya">
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <label class="control-label" for="input-message">Inside Note</label>
+                  <span class="char-count" id="message-char-count">0 / 280</span>
+                </div>
+                <textarea id="input-message" class="text-area" rows="4" maxlength="280" placeholder="Write your personal New Year message…"></textarea>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Wish Inspiration</label>
+                <div class="wish-cats" id="wish-cats"></div>
+                <div class="wish-list" id="wish-list"></div>
+              </div>
+
+              <div class="control-group control-group-last">
+                <div class="two-col-fields">
+                  <div>
+                    <label class="control-label">Alignment</label>
+                    <div class="segmented-row" id="align-options">
+                      <button type="button" class="seg-btn is-active" data-align="center">Center</button>
+                      <button type="button" class="seg-btn" data-align="left">Left</button>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="slider-meta">
+                      <label class="control-label" for="text-scale">Text Size</label>
+                      <span id="text-scale-val">100%</span>
+                    </div>
+                    <input type="range" id="text-scale" min="82" max="122" value="100">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: GIFT VOUCHER -->
+            <div class="tab-pane" id="pane-gift" role="tabpanel" aria-labelledby="tab-gift">
+              <div class="control-group">
+                <div class="toggle-row">
+                  <div>
+                    <span class="toggle-title">Include Gift Voucher</span>
+                    <span class="toggle-desc">Adds a keepsake voucher ticket on the inside card</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-voucher" checked>
+                    <span class="switch-track"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="voucher-fields">
+                <div class="control-group">
+                  <div class="toggle-row">
+                    <div>
+                      <span class="toggle-title">Show Gift Medallion on Front</span>
+                      <span class="toggle-desc">Subtle gold seal showing the gift on the cover</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="toggle-front-badge">
+                      <span class="switch-track"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label">Gift Format</label>
+                  <div class="segmented-row" id="gift-mode-options">
+                    <button type="button" class="seg-btn is-active" data-gift-mode="value">Value</button>
+                    <button type="button" class="seg-btn" data-gift-mode="experience">Experience</button>
+                    <button type="button" class="seg-btn" data-gift-mode="custom">Custom</button>
+                  </div>
+                </div>
+
+                <div class="control-group" id="gift-value-group">
+                  <div class="two-col-fields">
+                    <div class="currency-col">
+                      <label class="control-label" for="input-currency">Currency</label>
+                      <select id="input-currency" class="text-input">
+                        <option value="₹">₹ INR</option>
+                        <option value="$">$ USD</option>
+                        <option value="€">€ EUR</option>
+                        <option value="£">£ GBP</option>
+                        <option value="¥">¥ JPY</option>
+                        <option value="A$">A$ AUD</option>
+                        <option value="C$">C$ CAD</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="control-label" for="input-amount">Amount</label>
+                      <input type="text" id="input-amount" class="text-input" maxlength="12" placeholder="2,000">
+                    </div>
+                  </div>
+                  <label class="control-label mt-12" for="input-gift-for">Good For / Note</label>
+                  <input type="text" id="input-gift-for" class="text-input" maxlength="54" placeholder="Books, coffee, or anything that sparks joy">
+                </div>
+
+                <div class="control-group is-hidden" id="gift-exp-group">
+                  <label class="control-label">Choose an Experience</label>
+                  <div class="exp-chips" id="exp-chips"></div>
+                  <label class="control-label mt-12" for="input-exp-detail">Short Promise</label>
+                  <input type="text" id="input-exp-detail" class="text-input" maxlength="60" placeholder="Your favorite café, pastries included">
+                </div>
+
+                <div class="control-group is-hidden" id="gift-custom-group">
+                  <label class="control-label" for="input-custom-title">Voucher Title</label>
+                  <input type="text" id="input-custom-title" class="text-input" maxlength="38" placeholder="Weekend Road Trip">
+                  <label class="control-label mt-12" for="input-custom-detail">Details</label>
+                  <input type="text" id="input-custom-detail" class="text-input" maxlength="60" placeholder="Redeem anytime this spring — my treat">
+                </div>
+
+                <div class="control-group">
+                  <div class="two-col-fields">
+                    <div>
+                      <div class="control-header">
+                        <label class="control-label" for="input-code">Claim Code</label>
+                        <button type="button" class="text-action" id="regen-code-btn">New</button>
+                      </div>
+                      <input type="text" id="input-code" class="text-input mono-input" maxlength="18" placeholder="NY27-GOLD-4821">
+                    </div>
+                    <div>
+                      <label class="control-label" for="input-expiry">Valid Until</label>
+                      <input type="text" id="input-expiry" class="text-input" maxlength="20" placeholder="Dec 31, 2027">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-group control-group-last">
+                <div class="toggle-row">
+                  <div>
+                    <span class="toggle-title">Embossed Wax Seal</span>
+                    <span class="toggle-desc">Stamped on the inside corner and envelope</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-seal" checked>
+                    <span class="switch-track"></span>
+                  </label>
+                </div>
+                <div class="seal-settings" id="seal-settings">
+                  <div class="two-col-fields mt-12">
+                    <div>
+                      <label class="control-label" for="input-monogram">Initials (1–2)</label>
+                      <input type="text" id="input-monogram" class="text-input mono-input" maxlength="2" placeholder="Y">
+                    </div>
+                    <div>
+                      <label class="control-label">Seal Color</label>
+                      <div class="swatch-row swatch-row-compact" id="seal-swatches"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 4: EXPORT & SHARE -->
+            <div class="tab-pane" id="pane-export" role="tabpanel" aria-labelledby="tab-export">
+              <div class="control-group">
+                <label class="control-label">Download High-Res PNG</label>
+                <p class="helper-text">Full print resolution with zero watermarks — ready for WhatsApp, Instagram, email, or printing.</p>
+                <div class="export-stack">
+                  <button type="button" class="export-btn export-btn-primary" id="dl-front-btn">
+                    <span>Download Front Cover</span>
+                    <span class="export-btn-sub" id="dl-front-dim">1500 × 1000 PNG</span>
+                  </button>
+                  <button type="button" class="export-btn" id="dl-inside-btn">
+                    <span>Download Inside &amp; Voucher</span>
+                    <span class="export-btn-sub" id="dl-inside-dim">1500 × 1000 PNG</span>
+                  </button>
+                  <button type="button" class="export-btn" id="dl-combined-btn">
+                    <span>Download Both Sides</span>
+                    <span class="export-btn-sub">Side-by-side PNG</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Print &amp; Clipboard</label>
+                <div class="two-col-fields">
+                  <button type="button" class="btn btn-outline btn-full" id="copy-image-btn">Copy Front PNG</button>
+                  <button type="button" class="btn btn-outline btn-full" id="print-card-btn">Print Folded Card</button>
+                </div>
+              </div>
+
+              <div class="control-group control-group-last">
+                <label class="control-label">Share Wax-Sealed Link</label>
+                <p class="helper-text">Your card is encoded directly in the URL — nothing is stored on any server. Recipients unwrap it from an animated envelope.</p>
+                <div class="share-link-box">
+                  <input type="text" id="share-link-input" class="text-input mono-input" readonly aria-label="Shareable envelope link">
+                  <button type="button" class="btn btn-primary btn-sm" id="copy-link-btn">Copy</button>
+                </div>
+                <p class="photo-link-note is-hidden" id="photo-link-note">
+                  Custom uploaded photos stay private on your device and aren't included in share links — download PNG to send your photo card.
+                </p>
+                <button type="button" class="btn btn-outline btn-full mt-12" id="open-envelope-tab-btn">
+                  Preview Envelope Unwrap Experience
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Curated Editions Gallery -->
+    <section class="gallery-section" id="templates">
+      <div class="section-container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Collection</p>
+            <h2 class="section-title">Ten curated editions for 2027</h2>
+          </div>
+          <p class="section-desc">Six fine-art illustrated papers and four minimalist letterpress stocks. Click any card to load it directly into the studio.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Editorial About / Free Promise -->
+    <section class="about-section" id="how-it-works">
+      <div class="section-container">
+        <div class="promise-grid">
+          <div class="promise-item">
+            <span class="promise-num">01</span>
+            <h3 class="promise-title">Free forever, no watermarks</h3>
+            <p class="promise-text">Every fine-art illustration, font pairing, and high-resolution download is unlocked from the start — no subscriptions, accounts, or logos stamped on your gift.</p>
+          </div>
+          <div class="promise-item">
+            <span class="promise-num">02</span>
+            <h3 class="promise-title">Two-sided cards &amp; vouchers</h3>
+            <p class="promise-text">Pair a celebratory front cover with a heartfelt note, a promise coupon, or a monetary voucher complete with a claim code and embossed wax seal.</p>
+          </div>
+          <div class="promise-item">
+            <span class="promise-num">03</span>
+            <h3 class="promise-title">Private in your browser</h3>
+            <p class="promise-text">Your messages, names, and uploaded photographs never leave your device. Drafts auto-save locally and shareable links carry everything cleanly inside the URL.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-wordmark">Yearlight</span>
+        <span class="footer-tagline">Free New Year Gift Card Studio</span>
+      </div>
+      <p class="footer-note">Wishing you a calm, luminous 2027. Runs 100% client-side with open HTML, CSS &amp; Canvas.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Wax-Sealed Envelope Reveal Modal -->
+  <div class="envelope-modal" id="envelope-modal" role="dialog" aria-modal="true" aria-labelledby="envelope-heading" hidden>
+    <div class="envelope-backdrop" id="envelope-backdrop"></div>
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <div class="envelope-stage">
+      <button type="button" class="modal-close-btn" id="close-envelope-btn" aria-label="Close envelope preview">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <!-- Closed/Opening Envelope View -->
+      <div class="envelope-intro" id="envelope-intro">
+        <p class="envelope-kicker" id="envelope-kicker">A New Year gift card arrived</p>
+        <h2 class="envelope-heading" id="envelope-heading">For Aarav &amp; Maya</h2>
+
+        <div class="envelope-wrap" id="envelope-wrap">
+          <div class="env-back"></div>
+          <div class="env-letter-peek">
+            <img id="env-peek-img" alt="Preview of your greeting card">
+          </div>
+          <div class="env-pocket"></div>
+          <div class="env-flap"></div>
+          <button type="button" class="env-seal-btn" id="env-seal-btn" aria-label="Break wax seal to open envelope">
+            <span class="env-seal-inner" id="env-seal-monogram">R</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-primary env-open-cta" id="env-open-btn">
+          Break Seal &amp; Open
+        </button>
+      </div>
+
+      <!-- Revealed Card View -->
+      <div class="envelope-revealed" id="envelope-revealed" hidden>
+        <div class="revealed-card-wrap">
+          <div class="card-flipper" id="modal-card-flipper">
+            <div class="card-face card-face-front">
+              <img id="modal-front-img" alt="Front cover of the New Year gift card">
+            </div>
+            <div class="card-face card-face-inside">
+              <img id="modal-inside-img" alt="Inside note and gift voucher">
+            </div>
+          </div>
+        </div>
+        <div class="revealed-actions">
+          <button type="button" class="btn btn-primary" id="modal-flip-btn">Read Inside Note</button>
+          <button type="button" class="btn btn-outline-light" id="modal-download-btn">Download PNG</button>
+          <button type="button" class="btn btn-ghost-light" id="modal-edit-btn">Make Your Own Free</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Folded Card Sheet (visible only when printing) -->
+  <section class="print-sheet" id="print-sheet" aria-hidden="true">
+    <div class="print-panel">
+      <p class="print-label">Front Cover</p>
+      <img id="print-front-img" alt="Printable front cover">
+    </div>
+    <div class="print-fold-line"><span>Fold here</span></div>
+    <div class="print-panel">
+      <p class="print-label">Inside Note &amp; Gift</p>
+      <img id="print-inside-img" alt="Printable inside card">
+    </div>
+  </section>
+
+  <!-- Accessible Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/templates.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
